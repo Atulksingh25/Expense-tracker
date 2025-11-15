@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker</title>
+<style>
+  body { font-family: Arial; text-align: center; margin-top: 30px; }
+  input { padding: 10px; margin: 5px; }
+  ul { list-style: none; padding: 0; }
+  li { margin: 5px 0; }
+</style>
+</head>
+<body>
+  <h2>Expense Tracker</h2>
+  <input id="desc" placeholder="Description">
+  <input id="amount" type="number" placeholder="Amount">
+  <button id="add">Add</button>
+  <ul id="list"></ul>
+  <h3>Total: ₹<span id="total">0</span></h3>
+
+<script>
+  const desc = document.getElementById("desc");
+  const amount = document.getElementById("amount");
+  const list = document.getElementById("list");
+  const totalEl = document.getElementById("total");
+  let total = 0;
+
+  document.getElementById("add").addEventListener("click", () => {
+    const amt = Number(amount.value);
+    if (!desc.value || !amt) return;
+
+    const li = document.createElement("li");
+    li.textContent = `${desc.value} - ₹${amt}`;
+    list.appendChild(li);
+
+    total += amt;
+    totalEl.textContent = total;
+
+    desc.value = "";
+    amount.value = "";
+  });
+</script>
+</body>
+</html>
